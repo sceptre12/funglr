@@ -1,15 +1,37 @@
 {
   "name": "funglr",
   "version": "1.0.0",
-  "description": "Bloggin app",
+  "private": true,
+  "description": "Blogging app (a Tumblr imitation, built for learning)",
   "author": "Xavier Thomas",
   "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npm run build && http-server -p 8080 -c-1 .",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "gate": "npm run lint && npm run build && npm run test",
+    "check:ownership": "node scripts/check-ownership.mjs"
+  },
+  "dependencies": {
+    "angular": "1.8.3",
+    "angular-animate": "1.8.3",
+    "angular-messages": "1.8.3",
+    "angular-ui-bootstrap": "2.5.6",
+    "angular-ui-router": "0.4.3",
+    "bootstrap": "3.4.1"
+  },
   "devDependencies": {
-    "gulp": "^3.8.11",
-    "gulp-concat": "^2.5.2",
-    "gulp-livereload": "^3.8.0",
-    "gulp-plumber": "^1.0.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-ruby-sass": "^1.0.5"
+    "@eslint/js": "9.39.5",
+    "angular-mocks": "1.8.3",
+    "eslint": "9.39.5",
+    "globals": "17.15.0",
+    "http-server": "14.1.1",
+    "jsdom": "31.0.1",
+    "sass": "1.108.2",
+    "vitest": "5.1.2"
   }
 }
