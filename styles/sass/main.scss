@@ -1,4 +1,2 @@
-@import '../../bower_components/angular-ui-router-anim-in-out/css/anim-in-out';
-@import 'helper/all';
-@import 'base/all';
-@import 'modules/all';
+@use 'base';
+@use 'modules';

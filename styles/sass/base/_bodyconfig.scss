@@ -1,5 +1,7 @@
+@use '../helper';
+
 body,html{
-	@include sameWH(100%);
+	@include helper.sameWH(100%);
 	position: relative;
 }
 // ui boostrap fixes

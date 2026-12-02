@@ -1,0 +1,24 @@
+{
+  "_comment": "Plan sec 4 owned paths. A changed path is allowed when, for at least one listed row, it matches an include glob and none of that row's exclude globs. '**' matches any characters including '/', '*' any characters except '/', '?' one character except '/'. Paths are repo-relative.",
+  "rows": {
+    "F0": { "include": ["**"], "exclude": [] },
+    "W01": { "include": ["app/auth/**"], "exclude": [] },
+    "W02": { "include": ["app/session/**"], "exclude": [] },
+    "W03": { "include": ["app/posts/text/**", "app/posts/delete/**"], "exclude": [] },
+    "W04": { "include": ["app/posts/image/**"], "exclude": [] },
+    "W05": { "include": ["app/posts/audio/**"], "exclude": [] },
+    "W06": { "include": ["app/comments/**"], "exclude": [] },
+    "W07": { "include": ["app/likes/**"], "exclude": [] },
+    "W08": { "include": ["app/activity/**"], "exclude": [] },
+    "W09": { "include": ["app/reblog/**"], "exclude": [] },
+    "W10": { "include": ["app/follow/**"], "exclude": [] },
+    "W11": { "include": ["app/feed/**"], "exclude": ["app/feed/controls/**"] },
+    "W12": { "include": ["app/feed/controls/**"], "exclude": [] },
+    "W13": { "include": ["app/profile/**"], "exclude": [] },
+    "W14": { "include": ["app/dashboard/**"], "exclude": [] },
+    "W15": { "include": ["app/main/**"], "exclude": [] },
+    "W16": { "include": ["styles/**", "test/styles/**"], "exclude": [] },
+    "W17": { "include": ["docs/**", "test/docs/**"], "exclude": ["docs/xl-plan.md", "docs/xl-run-report.md"] },
+    "A1": { "include": ["test/e2e/**", "docs/xl-run-report.md"], "exclude": [] }
+  }
+}

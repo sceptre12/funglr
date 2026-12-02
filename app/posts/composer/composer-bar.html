@@ -1,0 +1,6 @@
+<div class="fg-composer-bar btn-group" role="group" aria-label="Create a post">
+    <button type="button" class="btn btn-default" ng-repeat="t in bar.types track by t.type" ng-click="bar.open(t.type)">
+        <span ng-if="t.icon" class="{{t.icon}}" aria-hidden="true"></span>
+        {{t.label}}
+    </button>
+</div>

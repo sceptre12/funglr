@@ -1,0 +1,13 @@
+<article class="fg-card panel panel-default fg-card--{{card.item.post.type}}">
+    <header class="fg-card__header panel-heading">
+        <strong class="fg-card__owner">{{card.item.ownerName}}</strong>
+        <small class="fg-card__date text-muted">{{card.item.post.createdAt | date:'medium'}}</small>
+        <fg-post-delete ng-if="card.slots.delete" post="card.item.post"></fg-post-delete>
+    </header>
+    <div class="fg-card__body panel-body" ng-if="card.bodyTemplateUrl()" ng-include="card.bodyTemplateUrl()"></div>
+    <footer class="fg-card__actions panel-footer">
+        <fg-post-like ng-if="card.slots.like" post="card.item.post"></fg-post-like>
+        <fg-post-reblog ng-if="card.slots.reblog" post="card.item.post"></fg-post-reblog>
+        <fg-post-comments ng-if="card.slots.comments" post="card.item.post"></fg-post-comments>
+    </footer>
+</article>
