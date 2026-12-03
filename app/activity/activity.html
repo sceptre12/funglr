@@ -1,4 +1,7 @@
-<section class="container fg-placeholder">
+<section class="container fg-activity">
     <h1>Activity</h1>
-    <p class="text-muted">This page is not built yet.</p>
+    <p class="text-muted" ng-if="!vm.items.length">No likes yet.</p>
+    <ul class="list-group" ng-if="vm.items.length">
+        <li class="list-group-item fg-activity-item" ng-repeat="item in vm.items track by item.id">{{item.name}} liked {{item.title}}</li>
+    </ul>
 </section>
