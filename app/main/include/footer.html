@@ -1,18 +1,16 @@
-<footer class="footer" ng-hide="currentUser">
+<footer class="footer" ng-controller="FooterController as footer">
     <div class="container">
         <div class="row">
             <div class="col-xs-3">
                 <div class="fillBox">
-                    <small>&copy; Copyright 2058, Funglr Corporation</small>
+                    <small>&copy; Funglr, a Tumblr imitation learning app</small>
                 </div>
             </div>
             <div class="col-xs-6">
                 <div class="fillBox">
                     <ul>
-                        <li ng-repeat="footerList in footer.footerListTab">
-                            <a  ui-sref-active="active" ui-sref="{{footerList.link}}">
-                                {{footerList.name}}
-                            </a>
+                        <li ng-repeat="entry in footer.entries track by entry.id">
+                            <a ui-sref="{{entry.state}}">{{entry.label}}</a>
                         </li>
                     </ul>
                 </div>
