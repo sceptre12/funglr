@@ -1,4 +1,7 @@
-<section class="container fg-placeholder">
-    <h1>Feed</h1>
-    <p class="text-muted">This page is not built yet.</p>
+<section class="container fg-feed">
+    <h1>Dashboard</h1>
+    <fg-composer-bar></fg-composer-bar>
+    <fg-feed-controls query="feed.query" on-change="feed.refresh()"></fg-feed-controls>
+    <p class="text-muted fg-feed-empty" ng-if="!feed.items.length">Nothing here yet. Write a post, or follow people to see theirs.</p>
+    <fg-post-card ng-repeat="item in feed.items track by item.post.id" item="item"></fg-post-card>
 </section>
