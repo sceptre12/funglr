@@ -1,0 +1,7 @@
+<span class="fg-reblog">
+    <button type="button" class="btn btn-link btn-xs fg-reblog__toggle" ng-if="rb.canReblog()" ng-click="rb.toggle()"
+        ng-class="{active: rb.reblogged()}">
+        <span class="glyphicon glyphicon-retweet"></span> {{rb.reblogged() ? 'Reblogged' : 'Reblog'}}
+    </button>
+    <span class="fg-reblog__count text-muted">{{rb.count()}}</span>
+</span>
