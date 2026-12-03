@@ -1,4 +1,12 @@
-<section class="container fg-placeholder">
-    <h1>Profile</h1>
-    <p class="text-muted">This page is not built yet.</p>
+<section class="container fg-profile">
+    <div ng-if="!profile.user" class="alert alert-warning fg-profile__missing">User not found.</div>
+    <div ng-if="profile.user">
+        <h1 class="fg-profile__name">{{profile.name}}</h1>
+        <p class="text-muted">
+            Joined <span class="fg-profile__joined">{{profile.joined | date:'mediumDate'}}</span>
+            &middot; <span class="fg-profile__count">{{profile.postCount}}</span> {{profile.postCount === 1 ? 'post' : 'posts'}}
+        </p>
+        <p ng-if="!profile.items.length" class="text-muted fg-profile__empty">No posts yet.</p>
+        <fg-post-card ng-repeat="item in profile.items track by item.post.id" item="item"></fg-post-card>
+    </div>
 </section>
