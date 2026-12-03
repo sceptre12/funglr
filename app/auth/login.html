@@ -1,12 +1,12 @@
-<div class="container anim-slide-below-fade" data-anim-speed="500" id="login">
+<div class="container" id="login">
     <div class="row">
         <div class="col-sm-offset-3 col-sm-6 ">
-            <div ng-show="RouteChangeError" >
-                <h2 style="color:red">{{RouteChangeError}}</h2>
+            <div ng-show="login.routeError">
+                <h2 style="color:red">{{login.routeError}}</h2>
             </div>
             <h1>Login Here </h1>
-            <div ng-show="loginError">
-                <p>{{loginError}}</p>
+            <div ng-show="login.error">
+                <p>{{login.error}}</p>
             </div>
             <form name="usrlogin"  ng-submit="login.login()" novalidate>
                 <div class="form-group" >

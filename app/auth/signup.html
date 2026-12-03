@@ -1,9 +1,9 @@
-<div class="container anim-slide-below-fade" data-anim-speed="500" id="signup">
+<div class="container" id="signup">
     <div class="row">
         <div class="col-sm-offset-3 col-sm-6 ">
             <h1>Sign Up Here</h1>
             <div ng-show="signUp.error">
-                <!--i need to fix this error message -->
+                
                 <h3>Sorry This Error Occurred</h3>
                 <p>{{signUp.error}}</p>
             </div>
@@ -27,7 +27,7 @@
                     <div class="form-group">
                         <label for="pass1">Password</label>
                         <input type="password" class="form-control" id="pass1" placeholder="Password" 
-                        ng-model="signUp.user.password"  required>
+                        ng-model="signUp.user.password" required minlength="6">
                     </div>
                     <button type="submit" class="btn btn-default" 
                     ng-disabled="userRegistration.$invalid" >Submit</button>
