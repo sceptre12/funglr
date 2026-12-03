@@ -5,8 +5,8 @@ import { inject, flush, compile, fixtures } from '@test/ng';
 function setup() {
   const inj = inject();
   const me = fixtures.signIn(inj, fixtures.user(inj));
-  inj.get('fgPostTypes').register('text', { label: 'Text' });
-  inj.get('fgPostTypes').register('image', { label: 'Image' });
+  inj.get('fgPostTypes').register('dash-alpha', { label: 'Alpha' });
+  inj.get('fgPostTypes').register('dash-beta', { label: 'Beta' });
   return { inj, me };
 }
 
@@ -36,14 +36,14 @@ describe('funglr.user.dashboard', () => {
 
   it('shows type, title and date of my posts only', () => {
     const { inj, me } = setup();
-    fixtures.post(inj, 'text', { title: 'Mine one', createdAt: 1000 }, me.id);
-    fixtures.post(inj, 'image', { title: 'Mine two', createdAt: 2000 }, me.id);
-    fixtures.post(inj, 'text', { title: 'Not mine' }, fixtures.user(inj).id);
+    fixtures.post(inj, 'dash-alpha', { title: 'Mine one', createdAt: 1000 }, me.id);
+    fixtures.post(inj, 'dash-beta', { title: 'Mine two', createdAt: 2000 }, me.id);
+    fixtures.post(inj, 'dash-alpha', { title: 'Not mine' }, fixtures.user(inj).id);
     const el = view(inj);
     flush(inj);
     expect(titles(el)).toEqual(['Mine two', 'Mine one']);
     const first = rows(el)[0];
-    expect(first.querySelector('.fg-dashboard-type').textContent.trim()).toBe('Image');
+    expect(first.querySelector('.fg-dashboard-type').textContent.trim()).toBe('Beta');
     expect(first.querySelector('.fg-dashboard-date').textContent.trim()).not.toBe('');
   });
 
@@ -56,8 +56,8 @@ describe('funglr.user.dashboard', () => {
 
   it('delete removes the post from the store and the table', () => {
     const { inj, me } = setup();
-    const a = fixtures.post(inj, 'text', { title: 'Keep', createdAt: 1 }, me.id);
-    const b = fixtures.post(inj, 'text', { title: 'Drop', createdAt: 2 }, me.id);
+    const a = fixtures.post(inj, 'dash-alpha', { title: 'Keep', createdAt: 1 }, me.id);
+    const b = fixtures.post(inj, 'dash-alpha', { title: 'Drop', createdAt: 2 }, me.id);
     const el = view(inj);
     expect(titles(el)).toEqual(['Drop', 'Keep']);
     rows(el)[0].querySelector('.fg-dashboard-delete').click();
@@ -69,13 +69,13 @@ describe('funglr.user.dashboard', () => {
 
   it('type filter narrows the table to one type', () => {
     const { inj, me } = setup();
-    fixtures.post(inj, 'text', { title: 'T1', createdAt: 1 }, me.id);
-    fixtures.post(inj, 'image', { title: 'I1', createdAt: 2 }, me.id);
+    fixtures.post(inj, 'dash-alpha', { title: 'T1', createdAt: 1 }, me.id);
+    fixtures.post(inj, 'dash-beta', { title: 'I1', createdAt: 2 }, me.id);
     const el = view(inj);
     const select = el[0].querySelector('.fg-dashboard-filter');
     const options = Array.from(select.querySelectorAll('option')).map((o) => o.getAttribute('value'));
-    expect(options).toEqual(expect.arrayContaining(['', 'text', 'image']));
-    select.value = select.querySelector('option[value="image"]').value;
+    expect(options).toEqual(expect.arrayContaining(['', 'dash-alpha', 'dash-beta']));
+    select.value = select.querySelector('option[value="dash-beta"]').value;
     angular.element(select).triggerHandler('change');
     flush(inj);
     expect(titles(el)).toEqual(['I1']);
