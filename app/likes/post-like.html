@@ -1,0 +1,8 @@
+<span class="fg-like">
+    <button type="button" class="btn btn-link fg-like__toggle" ng-class="{'fg-like__toggle--on': like.liked()}"
+            ng-click="like.toggle()" ng-disabled="!like.canToggle()" aria-pressed="{{like.liked()}}">
+        <span class="glyphicon" ng-class="like.liked() ? 'glyphicon-heart' : 'glyphicon-heart-empty'"></span>
+        {{like.liked() ? 'Unlike' : 'Like'}}
+    </button>
+    <span class="fg-like__count">{{like.count()}}</span>
+</span>
