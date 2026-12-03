@@ -38,7 +38,7 @@ describe('funglr.user.dashboard', () => {
     const { inj, me } = setup();
     fixtures.post(inj, 'text', { title: 'Mine one', createdAt: 1000 }, me.id);
     fixtures.post(inj, 'image', { title: 'Mine two', createdAt: 2000 }, me.id);
-    fixtures.post(inj, 'text', { title: 'Not mine' });
+    fixtures.post(inj, 'text', { title: 'Not mine' }, fixtures.user(inj).id);
     const el = view(inj);
     flush(inj);
     expect(titles(el)).toEqual(['Mine two', 'Mine one']);
