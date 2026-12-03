@@ -1,0 +1,25 @@
+<section class="fg-comments">
+    <ul class="list-unstyled fg-comments__list">
+        <li class="fg-comment" ng-repeat="c in cm.visible track by c.id">
+            <strong class="fg-comment__author">{{cm.authorName(c)}}</strong>
+            <span class="fg-comment__body">{{c.body}}</span>
+            <button type="button" class="btn btn-link btn-xs fg-comment__remove" ng-if="cm.canRemove(c)" ng-click="cm.remove(c)">Delete</button>
+        </li>
+    </ul>
+    <div uib-accordion class="fg-comments__more" ng-if="cm.more.length">
+        <div uib-accordion-group class="panel-default" heading="Show {{cm.more.length}} more comments">
+            <ul class="list-unstyled fg-comments__list">
+                <li class="fg-comment" ng-repeat="c in cm.more track by c.id">
+                    <strong class="fg-comment__author">{{cm.authorName(c)}}</strong>
+                    <span class="fg-comment__body">{{c.body}}</span>
+                    <button type="button" class="btn btn-link btn-xs fg-comment__remove" ng-if="cm.canRemove(c)" ng-click="cm.remove(c)">Delete</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <form class="fg-comments__form" ng-if="cm.canAdd()" ng-submit="cm.add()" novalidate>
+        <input type="text" class="form-control fg-comments__input" ng-model="cm.body" placeholder="Add a comment">
+        <button type="submit" class="btn btn-default btn-sm fg-comments__submit">Comment</button>
+        <p class="text-danger fg-comments__error" ng-repeat="e in cm.errors track by $index">{{e}}</p>
+    </form>
+</section>
