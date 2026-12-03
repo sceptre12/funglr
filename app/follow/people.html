@@ -1,4 +1,12 @@
-<section class="container fg-placeholder">
+<section class="container">
     <h1>People</h1>
-    <p class="text-muted">This page is not built yet.</p>
+    <p class="text-danger" ng-if="people.error">{{people.error}}</p>
+    <p class="text-muted" ng-if="!people.people.length">There is nobody else here yet.</p>
+    <ul class="list-group">
+        <li class="list-group-item" ng-repeat="p in people.people">
+            <span class="fg-person-name">{{p.name}}</span>
+            <button type="button" class="btn btn-sm btn-primary pull-right fg-follow-btn" ng-if="!p.following" ng-click="people.follow(p.id)">Follow</button>
+            <button type="button" class="btn btn-sm btn-default pull-right fg-unfollow-btn" ng-if="p.following" ng-click="people.unfollow(p.id)">Unfollow</button>
+        </li>
+    </ul>
 </section>
