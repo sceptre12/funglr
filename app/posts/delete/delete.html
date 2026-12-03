@@ -1,0 +1,6 @@
+<span class="fg-post-delete" ng-if="del.isOwner()">
+    <button type="button" class="btn btn-danger btn-xs pull-right" ng-click="del.remove()" aria-label="Delete post">
+        <span class="glyphicon glyphicon-trash" aria-hidden="true"></span> Delete
+    </button>
+    <span class="text-danger" ng-if="del.error">{{del.error}}</span>
+</span>
