@@ -1,1 +1,24 @@
-$footerBordercolor: #000;
+// The one theme. Every colour the stylesheets use comes from these tokens.
+// Each $theme-<name> is also emitted as the CSS custom property --fg-<name> on
+// :root, the only :root block in the build.
+$theme-primary: #2e6b5e;
+$theme-on-primary: #ffffff;
+$theme-accent: #c4702a;
+$theme-surface: #f6f4ef;
+$theme-card: #ffffff;
+$theme-text: #222222;
+$theme-muted: #6b6b6b;
+$theme-border: #d9d5ca;
+
+$footerBordercolor: $theme-border;
+
+:root {
+  --fg-primary: #{$theme-primary};
+  --fg-on-primary: #{$theme-on-primary};
+  --fg-accent: #{$theme-accent};
+  --fg-surface: #{$theme-surface};
+  --fg-card: #{$theme-card};
+  --fg-text: #{$theme-text};
+  --fg-muted: #{$theme-muted};
+  --fg-border: #{$theme-border};
+}

@@ -1,0 +1,33 @@
+// Top navigation bar (app/main/include/nav.html), themed with the primary colour.
+@use '../base/color' as c;
+
+nav.navbar {
+  background-color: c.$theme-primary;
+  border-color: c.$theme-primary;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+nav.navbar .navbar-brand {
+  color: c.$theme-on-primary;
+  font-weight: 600;
+}
+
+nav.navbar .navbar-nav > li > a {
+  color: c.$theme-on-primary;
+}
+
+nav.navbar .navbar-nav > li > a:hover,
+nav.navbar .navbar-nav > li > a:focus {
+  color: c.$theme-on-primary;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+nav.navbar .navbar-nav > li.active > a {
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+nav.navbar .navbar-toggle .icon-bar {
+  background-color: c.$theme-on-primary;
+}

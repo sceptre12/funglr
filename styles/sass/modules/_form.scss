@@ -1,0 +1,31 @@
+// Forms (login, signup, post composer) and the composer button bar.
+@use '../base/color' as c;
+
+form .form-group label {
+  font-weight: 600;
+  color: c.$theme-text;
+}
+
+form .form-control {
+  background-color: c.$theme-card;
+  border-color: c.$theme-border;
+  color: c.$theme-text;
+}
+
+form .form-control:focus {
+  border-color: c.$theme-primary;
+  box-shadow: 0 0 0 3px rgba(46, 107, 94, 0.2);
+}
+
+.fg-composer-bar .btn-default {
+  color: c.$theme-primary;
+  border-color: c.$theme-primary;
+  background-color: c.$theme-card;
+}
+
+.fg-composer-bar .btn-default:hover,
+.fg-composer-bar .btn-default:focus {
+  color: c.$theme-on-primary;
+  background-color: c.$theme-primary;
+  border-color: c.$theme-primary;
+}
