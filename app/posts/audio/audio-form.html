@@ -1,0 +1,27 @@
+<form name="audioForm" novalidate ng-submit="form.submit()">
+    <div class="modal-header">
+        <h3 class="modal-title">New audio post</h3>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger" ng-if="form.errors.length">
+            <ul>
+                <li ng-repeat="e in form.errors">{{e}}</li>
+            </ul>
+        </div>
+        <div class="form-group">
+            <label for="audio-title">Title</label>
+            <input id="audio-title" name="title" type="text" class="form-control" ng-model="form.fields.title" required>
+            <div ng-messages="audioForm.title.$error" ng-if="audioForm.$submitted || audioForm.title.$touched">
+                <p class="text-danger" ng-message="required">A title is required.</p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="audio-file">Audio file (at most 1 MB)</label>
+            <input id="audio-file" name="media" type="file" fg-file-data-url accept="audio/*" ng-model="form.fields.media">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" ng-click="form.cancel()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Post</button>
+    </div>
+</form>
