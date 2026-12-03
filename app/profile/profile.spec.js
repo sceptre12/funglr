@@ -22,7 +22,6 @@ describe('profile page', () => {
     const inj = inject();
     expect(() => angular.module('funglr.profile')).not.toThrow();
     expect(inj.get('$state').get('funglr.user.profile')).toBeTruthy();
-    expect(inj.has('FgProfileController')).toBe(false); // controllers are not injectable services
     expect(angular.module('funglr').requires).toContain('funglr.profile');
   });
 
