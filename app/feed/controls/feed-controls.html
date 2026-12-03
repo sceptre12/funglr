@@ -1,0 +1,19 @@
+<form class="form-inline fg-feed-controls">
+    <label>Sort
+        <select class="form-control fg-sort" ng-model="ctrl.query.sort" ng-change="ctrl.changed()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+        </select>
+    </label>
+    <label>Show
+        <select class="form-control fg-source" ng-model="ctrl.query.source" ng-change="ctrl.changed()">
+            <option value="all">Everything</option>
+            <option value="own">My posts</option>
+            <option value="following">Following</option>
+            <option value="reblogs">Reblogs</option>
+        </select>
+    </label>
+    <label class="checkbox-inline" ng-repeat="type in ctrl.types track by type.type">
+        <input type="checkbox" class="fg-type" value="{{type.type}}" ng-checked="ctrl.isChecked(type.type)" ng-click="ctrl.toggle(type.type)"> {{type.label}}
+    </label>
+</form>
