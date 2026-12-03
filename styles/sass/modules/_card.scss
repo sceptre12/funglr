@@ -1,0 +1,49 @@
+// Post card (app/posts/card): the shared frame every feed item renders in.
+@use '../base/color' as c;
+
+.fg-card {
+  background-color: c.$theme-card;
+  border-color: c.$theme-border;
+  border-left: 4px solid c.$theme-primary;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.fg-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background-color: transparent;
+  border-bottom: 1px solid c.$theme-border;
+}
+
+.fg-card__owner {
+  color: c.$theme-primary;
+}
+
+.fg-card__date {
+  margin-left: auto;
+}
+
+.fg-card__body {
+  color: c.$theme-text;
+  word-wrap: break-word;
+}
+
+.fg-card__actions {
+  background-color: c.$theme-surface;
+  border-top: 1px solid c.$theme-border;
+}
+
+.fg-card--text {
+  border-left-color: c.$theme-primary;
+}
+
+.fg-card--image {
+  border-left-color: c.$theme-accent;
+}
+
+.fg-card--audio {
+  border-left-color: c.$theme-muted;
+}

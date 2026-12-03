@@ -1,0 +1,13 @@
+// Feed view (app/feed): a single centred column of post cards.
+@use '../base/color' as c;
+
+.fg-feed {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 15px 40px;
+}
+
+.fg-feed__empty {
+  color: c.$theme-muted;
+  text-align: center;
+}

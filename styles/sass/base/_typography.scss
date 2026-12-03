@@ -1,0 +1,18 @@
+// Type scale for the whole app: the font stack and sizes are the only typography knobs.
+@use 'color' as c;
+
+$font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-size-base: 15px;
+$line-height-base: 1.5;
+
+body {
+  font-family: $font-stack;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: c.$theme-text;
+  background-color: c.$theme-surface;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
